@@ -311,10 +311,13 @@ input {
 }
 
 .account-gate {
-  max-width: 34rem;
+  max-width: 380px;
   margin: 3rem auto;
   display: grid;
   gap: 0.8rem;
+}
+.google-button {
+  color-scheme: light;
 }
 #spells {
   container-type: inline-size;

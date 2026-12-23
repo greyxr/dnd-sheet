@@ -171,7 +171,11 @@ function showGoogle() {
       auto_select: false,
       callback: ({ credential }) => signIn(credential),
     })
-    google.accounts.id.renderButton(googleHost, { theme: 'filled_black', size: 'large' })
+    google.accounts.id.renderButton(googleHost, {
+      theme: 'filled_black',
+      size: 'large',
+      width: googleHost.clientWidth,
+    })
   }
   script.onerror = () => {
     googleReady = false
