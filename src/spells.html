@@ -1,0 +1,62 @@
+<section class="bard-spells" aria-label="Bard spells">
+  <div class="panel spell-overview" aria-label="Spellcasting stats">
+    <div><small>Save DC</small><strong data-save-dc>15</strong></div>
+    <div><small>Spell attack</small><strong data-attack>+7</strong></div>
+    <div>
+      <small>1st-level slots</small><strong><span data-slot-current="1">4</span><small> / 4</small></strong>
+    </div>
+    <div>
+      <small>2nd-level slots</small><strong><span data-slot-current="2">3</span><small> / 3</small></strong>
+    </div>
+    <div>
+      <small>3rd-level slots</small><strong><span data-slot-current="3">3</span><small> / 3</small></strong>
+    </div>
+  </div>
+  <div class="panel spell-list">
+    <h2>Spellbook</h2>
+    <div class="edit-controls">
+      <span class="muted compact">3 cantrips · 9 known spells</span>
+      <button data-edit type="button" aria-pressed="false">Edit spells</button>
+    </div>
+    <dialog id="spell-swap" class="panel feature-card" aria-labelledby="swap-title">
+      <header>
+        <h2 id="swap-title">Swap spell</h2>
+        <form method="dialog"><button type="submit">Cancel</button></form>
+      </header>
+      <div id="swap-picker">
+        <label>Search available spells <input id="swap-search" type="search" autocomplete="off" autofocus /></label>
+        <div id="swap-results"></div>
+      </div>
+      <div id="swap-preview" hidden>
+        <p id="swap-meta" class="muted compact"></p>
+        <p id="swap-description" class="swap-copy" data-feature-copy></p>
+        <div class="swap-actions">
+          <button id="swap-back" type="button">Back</button>
+          <button id="swap-confirm" class="button primary" type="button">Swap</button>
+        </div>
+      </div>
+    </dialog>
+    <div id="spell-picks"></div>
+  </div>
+  <div class="panel spell-detail">
+    <div class="eyebrow" id="spell-kind">Choose a spell</div>
+    <h2 id="spell-title">Spell details</h2>
+    <div class="spell-meta" id="spell-meta"></div>
+    <p class="spell-guidance" data-spell-guidance role="note"></p>
+    <div class="spell-controls">
+      <label
+        >Cast using
+        <select id="spell-slot"></select></label
+      ><button class="button" id="spell-cast" type="button">Cast</button
+      ><button class="button" data-undo type="button">Undo last cast</button>
+    </div>
+    <button type="button" data-rest="long">Long rest · restore slots</button>
+    <p class="muted">Concentration: <span data-concentration>None</span></p>
+    <p data-spell-status class="muted" role="status"></p>
+    <details class="spell-reference">
+      <summary>Spell text</summary>
+      <p class="spell-desc" id="spell-desc"></p>
+      <a id="spell-source" target="_blank" rel="noopener noreferrer">View on Wikidot ↗</a>
+    </details>
+  </div>
+</section>

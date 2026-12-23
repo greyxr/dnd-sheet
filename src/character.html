@@ -1,0 +1,229 @@
+<section class="panel character" aria-labelledby="character-title">
+  <header class="character-header">
+    <h2 id="character-title">Character sheet</h2>
+    <div class="character-meta">
+      <span>Proficiency <strong>+3</strong></span
+      ><span>Passive Perception <strong data-passive>9</strong></span>
+    </div>
+  </header>
+
+  <details class="character-editor">
+    <summary>Edit character</summary>
+    <form data-character-form>
+      <label>Name <input name="name" value="Bard" maxlength="40" required /></label>
+      <div class="roll-list">
+        <label>Background <input name="background" value="" maxlength="40" /></label>
+        <label>Max HP <input name="maxHp" type="number" min="1" max="200" value="45" required /></label>
+      </div>
+      <p>Ability scores</p>
+      <div class="roll-list">
+        <label>STR <input name="strength" type="number" min="3" max="20" value="10" required /></label>
+        <label>DEX <input name="dexterity" type="number" min="3" max="20" value="14" required /></label>
+        <label>CON <input name="constitution" type="number" min="3" max="20" value="14" required /></label>
+        <label>INT <input name="intelligence" type="number" min="3" max="20" value="10" required /></label>
+        <label>WIS <input name="wisdom" type="number" min="3" max="20" value="12" required /></label>
+        <label>CHA <input name="charisma" type="number" min="3" max="20" value="16" required /></label>
+      </div>
+      <p data-skill-limit>Up to 6 trained skills · 2 expertise</p>
+      <div class="roll-list" data-expertise-options></div>
+      <button class="button" type="submit">Apply character</button>
+      <p class="muted" data-character-status aria-live="polite"></p>
+    </form>
+  </details>
+
+  <section aria-label="Character resources">
+    <div class="vitals-grid">
+      <div class="stat-card"><span>Armor Class</span><strong data-ac>13</strong></div>
+      <div class="stat-card">
+        <span>Hit Points</span
+        ><strong
+          ><input data-hp-input type="number" min="0" max="45" value="45" aria-label="Current hit points" /> /
+          <span data-hp-max>45</span></strong
+        >
+      </div>
+      <button type="button" class="stat-roll" data-roll="Hit Die" data-dice="1d8+2" data-hit-die>
+        <span>Roll Hit Die · d8</span><strong><span data-hit-dice>6</span> / 6</strong>
+      </button>
+      <button type="button" class="stat-roll" data-roll="Initiative" data-mod="3">
+        <span>Initiative</span><strong>+3</strong>
+      </button>
+      <div class="stat-card"><span>Speed</span><strong data-speed>40 ft</strong></div>
+      <div class="stat-card">
+        <span>Bardic Inspiration · d8</span
+        ><strong><span data-inspiration-current>3</span> / <span data-inspiration-max>3</span></strong>
+        <button class="button compact" data-inspire>Spend inspiration</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="abilities-title">
+    <h2 id="abilities-title">Abilities &amp; saves</h2>
+    <div class="ability-grid">
+      <button class="button stat-roll" data-roll="Strength check" data-mod="0">
+        <span>Strength</span><strong>8 <small>(−1)</small></strong>
+      </button>
+      <button class="button stat-roll" data-roll="Dexterity check" data-mod="3">
+        <span>Dexterity</span><strong>14 <small>(+2)</small></strong>
+      </button>
+      <button class="button stat-roll" data-roll="Constitution check" data-mod="3">
+        <span>Constitution</span><strong>14 <small>(+2)</small></strong>
+      </button>
+      <button class="button stat-roll" data-roll="Intelligence check" data-mod="1">
+        <span>Intelligence</span><strong>10 <small>(+0)</small></strong>
+      </button>
+      <button class="button stat-roll" data-roll="Wisdom check" data-mod="2">
+        <span>Wisdom</span><strong>12 <small>(+1)</small></strong>
+      </button>
+      <button class="button stat-roll" data-roll="Charisma check" data-mod="5">
+        <span>Charisma</span><strong>18 <small>(+4)</small></strong>
+      </button>
+    </div>
+    <h3>Saving throws</h3>
+    <div class="roll-list">
+      <button class="button compact" data-roll="Strength saving throw" data-mod="-1">Strength −1</button>
+      <button class="button compact" data-roll="Dexterity saving throw" data-mod="5">Dexterity +5 · proficient</button>
+      <button class="button compact" data-roll="Constitution saving throw" data-mod="2">Constitution +2</button>
+      <button class="button compact" data-roll="Intelligence saving throw" data-mod="0">Intelligence +0</button>
+      <button class="button compact" data-roll="Wisdom saving throw" data-mod="1">Wisdom +1</button>
+      <button class="button compact" data-roll="Charisma saving throw" data-mod="7">Charisma +7 · proficient</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="skills-title">
+    <h2 id="skills-title">Skills</h2>
+    <div class="roll-list">
+      <button class="button compact" data-roll="Acrobatics" data-mod="3">Acrobatics +3</button>
+      <button class="button compact" data-roll="Animal Handling" data-mod="2">Animal Handling +2</button>
+      <button class="button compact" data-roll="Arcana" data-mod="1">Arcana +1</button>
+      <button class="button compact" data-roll="Athletics" data-mod="0">Athletics +0</button>
+      <button class="button compact" data-roll="Deception" data-mod="10">Deception +10 · expertise</button>
+      <button class="button compact" data-roll="History" data-mod="1">History +1</button>
+      <button class="button compact" data-roll="Insight" data-mod="4">Insight +4</button>
+      <button class="button compact" data-roll="Intimidation" data-mod="5">Intimidation +5</button>
+      <button class="button compact" data-roll="Investigation" data-mod="1">Investigation +1</button>
+      <button class="button compact" data-roll="Medicine" data-mod="2">Medicine +2</button>
+      <button class="button compact" data-roll="Nature" data-mod="1">Nature +1</button>
+      <button class="button compact" data-roll="Perception" data-mod="4">Perception +4</button>
+      <button class="button compact" data-roll="Performance" data-mod="7">Performance +7</button>
+      <button class="button compact" data-roll="Persuasion" data-mod="10">Persuasion +10 · expertise</button>
+      <button class="button compact" data-roll="Religion" data-mod="1">Religion +1</button>
+      <button class="button compact" data-roll="Sleight of Hand" data-mod="3">Sleight of Hand +3</button>
+      <button class="button compact" data-roll="Stealth" data-mod="3">Stealth +3</button>
+      <button class="button compact" data-roll="Survival" data-mod="2">Survival +2</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="bard-features-title">
+    <h2 id="bard-features-title">Bard features</h2>
+    <div class="feature-list">
+      <button type="button" data-feature aria-haspopup="dialog">Jack of All Trades</button>
+      <template>
+        <p>
+          Starting at 2nd level, you can add half your proficiency bonus, rounded down, to any ability check you make
+          that doesn’t already include your proficiency bonus.
+        </p>
+      </template>
+      <button type="button" data-feature aria-haspopup="dialog">Song of Rest (d6)</button>
+      <template>
+        <p>
+          Beginning at 2nd level, you can use soothing music or oration to help revitalize your wounded allies during a
+          short rest. If you or any friendly creatures who can hear your performance regain hit points at the end of the
+          short rest by spending one or more Hit Dice, each of those creatures regains an extra 1d6 hit points.
+        </p>
+      </template>
+      <button type="button" data-feature aria-haspopup="dialog">Expertise</button>
+      <template>
+        <p>
+          At 3rd level, choose two of your skill proficiencies. Your proficiency bonus is doubled for any ability check
+          you make that uses either of the chosen proficiencies.
+        </p>
+      </template>
+      <button type="button" data-feature aria-haspopup="dialog">Font of Inspiration</button>
+      <template>
+        <p>
+          Beginning when you reach 5th level, you regain all of your expended uses of Bardic Inspiration when you finish
+          a short or long rest.
+        </p>
+      </template>
+      <button type="button" data-feature aria-haspopup="dialog">Countercharm</button>
+      <template>
+        <p>
+          At 6th level, you gain the ability to use musical notes or words of power to disrupt mind-influencing effects.
+          As an action, you can start a performance that lasts until the end of your next turn. During that time, you
+          and any friendly creatures within 30 feet of you have advantage on saving throws against being frightened or
+          charmed. A creature must be able to hear you to gain this benefit. The performance ends early if you are
+          incapacitated or silenced or if you voluntarily end it (no action required).
+        </p>
+      </template>
+    </div>
+  </section>
+  <section aria-labelledby="features-title">
+    <h2 id="features-title">College of Glamour</h2>
+    <div class="feature-list" data-college-features></div>
+  </section>
+  <dialog class="panel feature-card" aria-labelledby="feature-card-title">
+    <header>
+      <h2 id="feature-card-title"></h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </header>
+    <div data-feature-copy></div>
+  </dialog>
+  <section aria-label="Rest actions">
+    <div class="button-row">
+      <button class="button" data-rest="short">Short rest</button>
+      <button class="button" data-rest="long">Long rest</button>
+    </div>
+  </section>
+  <section class="character-details" aria-label="Combat and character details">
+    <section aria-labelledby="combat-title">
+      <h2 id="combat-title">Attacks</h2>
+      <div class="roll-list">
+        <button class="button" data-roll="Longsword attack" data-mod="5">Longsword · +5 to hit</button>
+        <button class="button" data-roll="Longsword damage" data-dice="1d8+2">Longsword damage · 1d8 + 2</button>
+        <button class="button" data-roll="Dagger attack" data-mod="5">Dagger · +5 to hit</button>
+        <button class="button" data-roll="Dagger damage" data-dice="1d4+2">Dagger damage · 1d4 + 2</button>
+      </div>
+    </section>
+
+    <details class="sheet-notes">
+      <summary>Death saves</summary>
+      <div class="line">
+        <button data-roll="Death save" type="button">Roll death save</button>
+        <fieldset>
+          <legend>Successes</legend>
+          <input type="checkbox" data-death-save aria-label="First successful death save" />
+          <input type="checkbox" data-death-save aria-label="Second successful death save" />
+          <input type="checkbox" data-death-save aria-label="Third successful death save" />
+        </fieldset>
+        <fieldset>
+          <legend>Failures</legend>
+          <input type="checkbox" data-death-save aria-label="First failed death save" />
+          <input type="checkbox" data-death-save aria-label="Second failed death save" />
+          <input type="checkbox" data-death-save aria-label="Third failed death save" />
+        </fieldset>
+      </div>
+    </details>
+    <section aria-labelledby="racial-traits-title" data-racial-traits hidden>
+      <h2 id="racial-traits-title">Racial traits</h2>
+      <div class="feature-list" data-racial-features></div>
+    </section>
+    <details class="sheet-notes">
+      <summary>Equipment &amp; proficiencies</summary>
+      <div class="roll-list">
+        <label>Equipment<textarea data-note="equipment" rows="4"></textarea></label>
+        <label>Other proficiencies &amp; languages<textarea data-note="proficiencies" rows="4"></textarea></label>
+      </div>
+    </details>
+    <details class="sheet-notes">
+      <summary>Background &amp; traits</summary>
+      <div class="roll-list">
+        <label>Personality<textarea data-note="personality" rows="2"></textarea></label>
+        <label>Ideals<textarea data-note="ideals" rows="2"></textarea></label>
+        <label>Bonds<textarea data-note="bonds" rows="2"></textarea></label>
+        <label>Flaws<textarea data-note="flaws" rows="2"></textarea></label>
+        <label>Features &amp; feats<textarea data-note="features" rows="3"></textarea></label>
+        <label>Backstory<textarea data-note="backstory" rows="3"></textarea></label>
+      </div>
+    </details>
+  </section>
+</section>

@@ -1,0 +1,473 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d0e11;
+  --surface: #13151a;
+  --raised: #1a1d24;
+  --border: #353846;
+  --text: #dce0eb;
+  --muted: #a3aabb;
+  --accent: #dfbd65;
+  --mono: ui-monospace, monospace;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font:
+    600 clamp(2rem, 5vw, 3.4rem)/1.12 Georgia,
+    serif;
+  color: #f2eadc;
+}
+h2 {
+  font-size: 1.05rem;
+}
+a {
+  color: var(--accent);
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button,
+.button,
+select,
+input {
+  border: 1px solid var(--border);
+  background: var(--raised);
+  padding: 0.42rem 0.72rem;
+  border-radius: 5px;
+  min-height: 38px;
+}
+button:not(:disabled) {
+  cursor: pointer;
+}
+button:hover:not(:disabled),
+button[aria-pressed='true'],
+button[aria-selected='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+button:disabled {
+  opacity: 0.55;
+}
+.button.primary {
+  background: var(--accent);
+  color: #20190c;
+  font-weight: 700;
+}
+.compact {
+  font-size: 0.86rem;
+}
+.muted {
+  color: var(--muted);
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font: 0.72rem var(--mono);
+  color: var(--accent);
+}
+.panel {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.wrap {
+  max-width: 1260px;
+  margin: auto;
+  padding: 0 clamp(14px, 3vw, 34px);
+}
+.hero,
+.line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.hero {
+  padding: 1.7rem 0 1.1rem;
+  justify-content: space-between;
+}
+.hero h1 {
+  margin: 0.3rem 0;
+}
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(245px, 285px);
+  gap: 1rem;
+  align-items: start;
+  padding-bottom: 2rem;
+}
+.roll-panel {
+  position: sticky;
+  top: 1rem;
+  display: grid;
+  gap: 0.9rem;
+}
+.roll-panel .line {
+  gap: 0.4rem;
+}
+.roll-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.45rem;
+}
+.roll-form label {
+  display: grid;
+  gap: 0.22rem;
+}
+input {
+  min-width: 0;
+  width: 100%;
+}
+#history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#history li {
+  border-top: 1px solid var(--border);
+  padding: 0.55rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.05rem 0.55rem;
+}
+#history small {
+  grid-column: 1;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+#history strong {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+  font: 700 1.3rem var(--mono);
+  color: var(--accent);
+}
+#preview-status {
+  min-height: 1.5em;
+}
+@media (max-width: 790px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .roll-panel {
+    position: static;
+  }
+}
+
+.character {
+  display: grid;
+  gap: 1.2rem;
+}
+.character-details {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+}
+.character-header,
+.character-meta,
+.button-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.character-header {
+  justify-content: space-between;
+}
+.character-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.vitals-grid,
+.ability-grid,
+.roll-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  gap: 0.45rem;
+  margin: 0.5rem 0;
+}
+.stat-card,
+.stat-roll {
+  display: grid;
+  justify-items: start;
+  gap: 0.28rem;
+}
+.stat-card {
+  background: var(--raised);
+  padding: 0.65rem;
+  border-radius: 5px;
+}
+.stat-card > strong,
+.stat-roll strong {
+  font-family: var(--mono);
+  color: var(--accent);
+}
+.roll-list button {
+  text-align: left;
+}
+.feature-list {
+  display: flex;
+  gap: 0.5rem 1.25rem;
+  flex-wrap: wrap;
+  margin: 0.35rem 0 0;
+  padding-left: 1.15rem;
+}
+.character h3 {
+  font-size: 0.91rem;
+  margin-top: 0.65rem;
+}
+.character [aria-labelledby='skills-title'] .roll-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+}
+.dice-shortcuts button {
+  font-family: var(--mono);
+  padding-inline: 0.48rem;
+}
+.identity-pickers {
+  margin-top: 0.6rem;
+}
+.identity-pickers label,
+.sheet-notes label {
+  display: grid;
+  gap: 0.25rem;
+}
+.sheet-notes textarea {
+  width: 100%;
+  resize: vertical;
+}
+[data-hp-input] {
+  width: 4.5rem;
+}
+.character-editor form {
+  display: grid;
+  gap: 0.65rem;
+  padding-top: 0.75rem;
+}
+.character-editor input[type='checkbox'] {
+  width: auto;
+}
+.feature-card {
+  width: min(36rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  color: var(--text);
+  padding: clamp(1rem, 4vw, 1.8rem);
+}
+.feature-card::backdrop {
+  background: #000a;
+}
+.feature-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.feature-card h2 {
+  font-size: 1.4rem;
+}
+.feature-card p {
+  white-space: normal;
+}
+.feature-card p + p {
+  margin-top: 0.7rem;
+}
+.feature-card [data-feature-copy] {
+  white-space: pre-line;
+  font-size: 1.15rem;
+  line-height: 1.65;
+}
+
+.account-gate {
+  max-width: 34rem;
+  margin: 3rem auto;
+  display: grid;
+  gap: 0.8rem;
+}
+#spells {
+  container-type: inline-size;
+}
+.bard-spells {
+  display: grid;
+  grid-template-columns: clamp(200px, 34%, 245px) minmax(0, 1fr);
+  gap: 16px;
+}
+@container (max-width: 500px) {
+  .bard-spells {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.bard-spells .spell-list,
+.bard-spells .spell-detail {
+  padding: 16px;
+}
+.bard-spells h2 {
+  margin: 5px 0 12px;
+}
+.bard-spells .spell-level {
+  margin: 14px 0 4px;
+  color: var(--muted, #aaa);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.bard-spells .spell-pick {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 3px 0;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.bard-spells .spell-pick[aria-pressed='true'] {
+  border-color: var(--accent, #b998ff);
+  background: color-mix(in srgb, var(--accent, #b998ff) 12%, transparent);
+}
+.bard-spells .spell-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+  color: var(--muted, #aaa);
+  font-size: 0.85rem;
+}
+.bard-spells .spell-meta span {
+  padding: 3px 7px;
+  border: 1px solid #ffffff22;
+  border-radius: 99px;
+}
+.bard-spells .spell-desc {
+  line-height: 1.5;
+}
+.bard-spells .spell-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.spell-overview {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.45rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 85px), 1fr));
+}
+.spell-overview > div {
+  display: grid;
+  padding: 0.4rem 0.55rem;
+  border-radius: 5px;
+  background: var(--raised);
+}
+.spell-overview strong {
+  color: var(--accent);
+  font: 700 1.45rem var(--mono);
+}
+.spell-overview small {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.spell-guidance {
+  color: var(--accent);
+  font-weight: 650;
+}
+.spell-reference {
+  margin-top: 0.7rem;
+}
+.bard-spells .spell-action {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem;
+}
+.bard-spells select {
+  max-width: 100%;
+}
+.bard-spells .edit-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  justify-content: space-between;
+  align-items: center;
+}
+#spell-swap label {
+  display: grid;
+  gap: 0.25rem;
+  margin-block: 0.85rem;
+}
+#swap-results {
+  max-height: 48vh;
+  overflow: auto;
+}
+.swap-copy {
+  max-height: 46vh;
+  overflow: auto;
+  margin: 0.75rem 0;
+}
+.swap-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+#swap-results button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 0.25rem;
+}
+.bard-spells input,
+.bard-spells textarea {
+  max-width: 100%;
+  padding: 7px;
+  background: var(--surface, #222);
+  color: inherit;
+  border: 1px solid #ffffff33;
+  border-radius: 6px;
+}
+.bard-spells select {
+  padding: 7px;
+  background: var(--surface, #222);
+  color: inherit;
+  border: 1px solid #ffffff33;
+  border-radius: 6px;
+}
+
+#character-picker {
+  max-width: min(75vw, 18rem);
+}

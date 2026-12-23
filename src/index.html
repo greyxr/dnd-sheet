@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>D&amp;D Character Sheet</title>
+  <link rel="stylesheet" href="./sheet.css" />
+  <main id="dnd-gate" class="panel account-gate">
+    <h1>D&amp;D Character Sheet</h1>
+    <p id="gate-status" role="status"></p>
+    <div id="google-button"></div>
+  </main>
+  <div id="bard-demo" hidden>
+    <div class="wrap">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Level 6 Bard</p>
+          <h1 data-character-name>Bard</h1>
+          <p class="muted" data-background></p>
+          <div class="line identity-pickers">
+            <label
+              >Race
+              <select data-race>
+                <option value="centaur">Centaur</option>
+                <option value="half-elf" selected>Half-Elf</option>
+              </select></label
+            >
+            <label
+              >Subclass
+              <select data-college>
+                <option value="glamour">Glamour</option>
+                <option value="eloquence">Eloquence</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <div>
+          <div class="line identity-pickers">
+            <label
+              >Character
+              <select id="character-picker"></select
+            ></label>
+            <button class="button" id="new-character" type="button">New character</button>
+          </div>
+          <div class="line">
+            <button class="button" id="import-character" type="button">Import JSON</button>
+            <input id="character-file" type="file" accept=".json,application/json" hidden />
+            <button class="button" id="export-character" type="button">Export JSON</button>
+            <button class="button primary" id="save-preview" type="button">Save</button>
+            <button class="button" id="sign-out" type="button">Sign out</button>
+          </div>
+          <p id="preview-status" class="muted compact" role="status"></p>
+          <button class="button" id="reload-characters" type="button" hidden>Discard drafts and reload</button>
+        </div>
+      </header>
+      <nav class="tabs" aria-label="Bard sheet views">
+        <button data-tab="character" aria-pressed="true" aria-controls="character">Character</button>
+        <button data-tab="spells" aria-pressed="false" aria-controls="spells">Spells</button>
+      </nav>
+      <div class="layout">
+        <main>
+          <section id="character" aria-label="Character"><!-- CHARACTER --></section>
+          <section id="spells" aria-label="Spells" hidden><!-- SPELLS --></section>
+        </main>
+        <aside class="panel roll-panel" aria-label="Rolls and history">
+          <h2>Rolls</h2>
+          <div class="line compact" role="group" aria-label="d20 roll mode">
+            <button data-mode="normal" aria-pressed="true">Normal</button>
+            <button data-mode="advantage" aria-pressed="false">Advantage</button>
+            <button data-mode="disadvantage" aria-pressed="false">Disadvantage</button>
+          </div>
+          <div class="line dice-shortcuts" role="group" aria-label="Quick dice">
+            <button type="button" data-roll="d4" data-dice="1d4">d4</button>
+            <button type="button" data-roll="d6" data-dice="1d6">d6</button>
+            <button type="button" data-roll="d8" data-dice="1d8">d8</button>
+            <button type="button" data-roll="d10" data-dice="1d10">d10</button>
+            <button type="button" data-roll="d12" data-dice="1d12">d12</button>
+            <button type="button" data-roll="d20">d20</button>
+            <button type="button" data-roll="d100" data-dice="1d100">d100</button>
+          </div>
+          <form id="custom-roll" class="roll-form">
+            <label class="compact">Dice expression<input name="dice" value="1d20" maxlength="18" required /></label>
+            <button class="button primary" type="submit">Roll</button>
+          </form>
+          <div aria-live="polite" id="roll-error" class="compact" hidden></div>
+
+          <h2>Roll history</h2>
+          <ol id="history" aria-live="polite"></ol>
+        </aside>
+      </div>
+      <footer class="muted compact">
+        Includes material from the
+        <a href="https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf">SRD 5.1</a>
+        by Wizards of the Coast LLC, licensed under
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      </footer>
+    </div>
+  </div>
+  <script type="application/json" id="dnd-config">
+    <!-- CONFIG -->
+  </script>
+  <script type="module" src="./account.js"></script>
+</html>
