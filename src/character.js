@@ -31,7 +31,7 @@ export function setupCharacter(app, collegeData, raceFeatures, fields) {
   const signed = (value) => (value >= 0 ? '+' : '−') + Math.abs(value)
   const proficiency = 3
   const raceSelect = app.querySelector('[data-race]')
-  const races = { centaur: { speed: 40, skills: 6 }, 'half-elf': { speed: 30, skills: 7 } }
+  const races = { human: { speed: 30, skills: 6 }, centaur: { speed: 40, skills: 6 }, 'half-elf': { speed: 30, skills: 7 } }
 
   function showRace() {
     const { speed, skills } = races[raceSelect.value]

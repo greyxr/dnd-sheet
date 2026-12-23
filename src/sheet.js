@@ -56,7 +56,7 @@ function normalize(record, bootstrap) {
       : [],
     slots,
     known: validKnown ? known : bootstrap.catalog.known,
-    race: ['centaur', 'half-elf'].includes(source.race) ? source.race : undefined,
+    race: ['human', 'centaur', 'half-elf'].includes(source.race) ? source.race : undefined,
     college: Object.hasOwn(bootstrap.colleges, source.college) ? source.college : 'glamour',
     hp: limit(source.hp, 0, 200, undefined),
     hitDice: limit(source.hitDice, 0, 6, undefined),

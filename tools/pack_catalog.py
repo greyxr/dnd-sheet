@@ -12,6 +12,7 @@ SAMPLE_SPELLS = {
     "Hypnotic Pattern", "Dispel Magic", "Plant Growth",
 }
 ROLLS = {"Cure Wounds": "{level}d8{cha}", "Healing Word": "{level}d4{cha}", "Sleep": "{sleepDice}d8"}
+ADDITIONAL_SPELLS = {"Command", "Silvery Barbs", "Skywrite", "Slow"}
 
 
 def build_catalog(spells_dir: Path, colleges_dir: Path) -> dict:
@@ -21,10 +22,13 @@ def build_catalog(spells_dir: Path, colleges_dir: Path) -> dict:
         entries = json.loads((spells_dir / filename).read_text(encoding="utf-8"))
         for entry in entries:
             page_text = entry["page_content"]
-            if not page_text.startswith("Source: Player's Handbook") or "Bard (Optional)" in page_text:
+            name = entry["name"]
+            if (
+                (not page_text.startswith("Source: Player's Handbook") or "Bard (Optional)" in page_text)
+                and name not in ADDITIONAL_SPELLS
+            ):
                 continue
             description = re.split(r"\s+Spell Lists\.|\s+window\[", page_text, maxsplit=1)[0]
-            name = entry["name"]
             if name.replace("’", "'") in SAMPLE_SPELLS:
                 known.append(name)
             save = re.search(r"\b(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) saving throw", description, re.I)
